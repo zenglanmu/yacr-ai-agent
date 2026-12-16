@@ -326,6 +326,85 @@
   padding-top: 2px;
 }
 
+/* Setup guide */
+
+.agent-settings__guide {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--well);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.agent-settings__guide > summary {
+  padding: 6px 8px;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.agent-setup__section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0 8px 8px;
+}
+
+.agent-setup__section + .agent-setup__section {
+  padding-top: 7px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.agent-setup__section h4,
+.agent-setup__section h5 {
+  margin: 0;
+  color: var(--text);
+}
+
+.agent-setup__section h4 { font-size: 11.5px; }
+.agent-setup__section h5 { font-size: 10.5px; color: var(--text-dim); }
+
+.agent-setup__section p {
+  margin: 0;
+  color: var(--text-dim);
+}
+
+.agent-setup__mcp {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.agent-setup__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px;
+  color: var(--text-dim);
+}
+
+.agent-setup__row code {
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.agent-setup__mcp pre {
+  margin: 0;
+  padding: 6px;
+  overflow-x: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--field);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: pre;
+}
+
 /* Chat */
 
 .agent-chat {

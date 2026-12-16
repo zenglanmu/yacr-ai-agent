@@ -6,6 +6,7 @@
 // no local discovery). Base URLs are normalized to a versioned `/v1` endpoint.
 
 import React, { useMemo, useState } from 'react';
+import { AgentSetupGuide } from './AgentSetupGuide.tsx';
 import { useAgentHost } from './host.tsx';
 import {
   parsePositiveIntegerText,
@@ -213,6 +214,8 @@ export function AgentSettings({ config, onSave, onCancel }: AgentSettingsProps) 
         </button>
       </div>
       <p className="agent-settings__intro">{t('agent.settings.intro')}</p>
+
+      <AgentSetupGuide defaultOpen={config.providers.length === 0} />
 
       {message !== null ? (
         <p className="agent-settings__message" role="status">{message}</p>

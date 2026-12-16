@@ -1,9 +1,9 @@
 // In-panel setup instructions: how to configure the built-in assistant's model
 // provider and how to connect third-party MCP agents (Codex, OpenCode, ...).
 //
-// The MCP endpoint/token/discovery path come from the host's `cad_mcp_status`
-// command; when the endpoint is unsupported (Web viewer / unwired carrier) the
-// guide says so explicitly instead of showing a fake endpoint.
+// The MCP endpoint comes from the host's `cad_mcp_status` command; when it is
+// unsupported (Web viewer / unwired carrier) the guide says so explicitly
+// instead of showing a fake endpoint. No token or discovery file is involved.
 
 import React, { useEffect, useState } from 'react';
 import { useAgentHost } from './host.tsx';
@@ -56,14 +56,6 @@ export function AgentSetupGuide({ defaultOpen }: AgentSetupGuideProps): React.Re
               <span>{t('agent.settings.guide.mcp_endpoint')}</span>
               <code>{status.url}</code>
             </div>
-            <div className="agent-setup__row">
-              <span>{t('agent.settings.guide.mcp_discovery')}</span>
-              <code>{status.discoveryPath}</code>
-            </div>
-
-            <h5>{t('agent.settings.guide.mcp_export_title')}</h5>
-            <p>{t('agent.settings.guide.mcp_export_body')}</p>
-            <pre>{guide?.exportCommand}</pre>
 
             <h5>{t('agent.settings.guide.mcp_codex_title')}</h5>
             <pre>{guide?.codexConfig}</pre>

@@ -42,8 +42,9 @@ The same seven tools (`select_domain`, `get_camera`, `set_camera`,
 MCP Streamable HTTP by the host's loopback listener. The plugin long-polls
 `cad_mcp_poll`, handles JSON-RPC (`initialize`, `tools/list`, `tools/call`,
 `ping`) in `src/mcp-server.ts`, and answers with `cad_mcp_respond`. It only
-starts when `cad_mcp_status` reports `supported: true`; the endpoint URL and
-bearer token are written by the host to `<config-dir>/mcp.json` (`0600`).
+starts when `cad_mcp_status` reports `supported: true`; the endpoint is a
+tokenless loopback URL (`http://127.0.0.1:47653/mcp` by default) shown with
+copyable Codex/OpenCode config snippets in the setup guide.
 
 ## Build
 

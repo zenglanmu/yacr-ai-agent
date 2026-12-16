@@ -11,6 +11,7 @@ import { AgentHostProvider, useAgentHost, type AgentPluginHost } from './host.ts
 import { AgentChat } from './AgentChat.tsx';
 import { AgentHistory } from './AgentHistory.tsx';
 import { AgentSettings, type AgentSettingsResult } from './AgentSettings.tsx';
+import { AgentMcpPanel } from './AgentMcpPanel.tsx';
 import {
   emptyAgentPluginConfig,
   parseAgentPluginConfig,
@@ -57,7 +58,7 @@ function useConversationSnapshot(conversation: AgentConversation | null): AgentC
   );
 }
 
-type Panel = 'chat' | 'settings' | 'history';
+type Panel = 'chat' | 'settings' | 'history' | 'mcp';
 
 export function AgentSidebar({ host }: { readonly host: AgentPluginHost }) {
   return (
@@ -270,6 +271,16 @@ function AgentSidebarBody() {
           </button>
           <button
             type="button"
+            className={['agent-icon-button', panel === 'mcp' ? 'is-on' : ''].filter(Boolean).join(' ')}
+            aria-label={t('agent.mcp.title')}
+            title={t('agent.mcp.title')}
+            aria-pressed={panel === 'mcp'}
+            onClick={() => setPanel(current => current === 'mcp' ? 'chat' : 'mcp')}
+          >
+            <Icon name="plugins" size={15} />
+          </button>
+          <button
+            type="button"
             className={['agent-icon-button', panel === 'settings' ? 'is-on' : ''].filter(Boolean).join(' ')}
             aria-label={t('agent.settings')}
             title={t('agent.settings')}
@@ -309,6 +320,8 @@ function AgentSidebarBody() {
             onSave={saveSettings}
             onCancel={() => setPanel('chat')}
           />
+        ) : panel === 'mcp' ? (
+          <AgentMcpPanel onClose={() => setPanel('chat')} />
         ) : panel === 'history' ? (
           <AgentHistory
             sessions={pluginConfig.sessions}

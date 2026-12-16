@@ -8,7 +8,7 @@
 // file (`<config-dir>/plugins/ai-agent/config.json`), never in this bundle.
 
 import { AgentSidebar } from './AgentSidebar.tsx';
-import { startMcpLoop, type McpLoopHandle } from './mcp-loop.ts';
+import { configureMcpRuntime, disposeMcpRuntime } from './mcp-runtime.ts';
 import {
   AI_AGENT_PLUGIN_ABI,
   AI_AGENT_PLUGIN_ID,
@@ -25,8 +25,6 @@ export {
   AI_AGENT_PLUGIN_VERSION,
 };
 
-let mcpLoop: McpLoopHandle | null = null;
-
 export function activate(host: AgentPluginActivationHost): void {
   host.registerSidebar({
     id: AI_AGENT_PLUGIN_ID,
@@ -35,14 +33,16 @@ export function activate(host: AgentPluginActivationHost): void {
     order: 100,
     component: AgentSidebar,
   });
-  if (mcpLoop === null && host.invoke !== undefined) {
-    mcpLoop = startMcpLoop({ invoke: host.invoke, sql: host.sql });
+  if (host.invoke !== undefined) {
+    // The service is started from the MCP panel; activation only reads status
+    // and attaches the long-poll loop if the listener is already running.
+    const runtime = configureMcpRuntime({ invoke: host.invoke, sql: host.sql });
+    void runtime.refresh();
   }
 }
 
 export function deactivate(): void {
-  mcpLoop?.stop();
-  mcpLoop = null;
+  disposeMcpRuntime();
 }
 
 export const plugin: AgentPluginModule = {

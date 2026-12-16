@@ -213,15 +213,16 @@ export function AgentSettings({ config, onSave, onCancel }: AgentSettingsProps) 
           <Icon name="close" size={15} />
         </button>
       </div>
-      <p className="agent-settings__intro">{t('agent.settings.intro')}</p>
+      <div className="agent-settings__body">
+        <p className="agent-settings__intro">{t('agent.settings.intro')}</p>
 
-      <AgentSetupGuide defaultOpen={config.providers.length === 0} />
+        <AgentSetupGuide defaultOpen={config.providers.length === 0} />
 
-      {message !== null ? (
-        <p className="agent-settings__message" role="status">{message}</p>
-      ) : null}
+        {message !== null ? (
+          <p className="agent-settings__message" role="status">{message}</p>
+        ) : null}
 
-      {editing === null ? (
+        {editing === null ? (
         <div className="agent-settings__providers">
           <div className="agent-settings__subhead">
             <span>{t('agent.settings.providers')}</span>
@@ -439,7 +440,8 @@ export function AgentSettings({ config, onSave, onCancel }: AgentSettingsProps) 
             </div>
           ) : null}
         </div>
-      )}
+        )}
+      </div>
 
       <div className="agent-settings__actions">
         <button type="button" className="agent-button agent-button--primary" onClick={save}>

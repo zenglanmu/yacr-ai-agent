@@ -8,6 +8,7 @@
 // listener (Web viewer, unsupported hosts) stay silent instead of retrying.
 
 import { createMcpServer } from './mcp-server.ts';
+import { parseMcpStatus } from './mcp-setup.ts';
 import type { AgentInvoke, AgentSqlRunner } from './types.ts';
 import type { AgentHostCapabilitiesInput } from './session.ts';
 
@@ -22,6 +23,11 @@ export interface McpLoopOptions {
   readonly capabilities?: AgentHostCapabilitiesInput;
   readonly sleep?: (ms: number) => Promise<void>;
   readonly onError?: (message: string) => void;
+  /**
+   * Skip the initial `cad_mcp_status` check when the caller already knows the
+   * service is running (e.g. right after a successful `cad_mcp_start`).
+   */
+  readonly skipStatusCheck?: boolean;
 }
 
 export interface McpLoopHandle {
@@ -55,14 +61,17 @@ export function startMcpLoop(host: McpLoopHost, options: McpLoopOptions = {}): M
   let stopped = false;
 
   const done = (async () => {
-    let status: unknown;
-    try {
-      status = await host.invoke<unknown>('cad_mcp_status');
-    } catch {
-      // A host without the MCP command (older build / browser) is not an error.
-      return;
+    if (options.skipStatusCheck !== true) {
+      let rawStatus: unknown;
+      try {
+        rawStatus = await host.invoke<unknown>('cad_mcp_status');
+      } catch {
+        // A host without the MCP command (older build / browser) is not an error.
+        return;
+      }
+      const status = parseMcpStatus(rawStatus);
+      if (status === null || !status.supported || !status.running) return;
     }
-    if (!isRecord(status) || status['supported'] !== true) return;
     const server = createMcpServer({
       invoke: host.invoke,
       sql: host.sql,

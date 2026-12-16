@@ -1,4 +1,4 @@
-# ai-agent-ts
+# yacr-ai-agent
 
 AI agent UI plugin for [yacr](https://github.com/zenglanmu/yacr), the Rust CAD
 system. It is developed and versioned independently (a git submodule at

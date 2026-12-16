@@ -251,7 +251,7 @@ function AgentSidebarBody() {
 
   return (
     <aside className="agent-sidebar" aria-label={t('agent.title')}>
-      <header className="agent-sidebar__head">
+      <header className="agent-sidebar__head" title={t('agent.drag_hint')}>
         <div className="agent-sidebar__brand">
           <Icon name="sparkles" size={16} />
           <span className="agent-sidebar__title">{t('agent.title')}</span>

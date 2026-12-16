@@ -1,20 +1,67 @@
 /* AI agent sidebar. Scoped to `.agent-*` classes and the workspace switch that
    reserves space for it; it never restyles the CAD chrome or the native surface. */
 
-.agent-sidebar {
+/* The desktop host mounts this panel inside the shared FloatingWindow
+   (`container="viewport"`); the frame owns placement, dragging and the two-axis
+   resize grips. The compact layout keeps the right-side overlay sheet below. */
+.agent-float {
+  position: fixed;
   display: flex;
-  flex: 0 0 calc(380px + var(--navrail-w));
   flex-direction: column;
-  width: calc(380px + var(--navrail-w));
-  min-width: 0;
-  min-height: 0;
-  padding-right: var(--navrail-w);
+  box-sizing: border-box;
   overflow: hidden;
   background: var(--chrome);
-  border-left: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 12px 36px rgb(0 0 0 / 28%);
+}
+
+.agent-sidebar {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--chrome);
   color: var(--text);
   font-family: var(--font-ui);
   text-align: left;
+}
+
+.agent-float .agent-sidebar__head {
+  cursor: grab;
+  touch-action: none;
+}
+
+.agent-float .agent-sidebar__head button {
+  cursor: pointer;
+}
+
+.agent-float.is-dragging,
+.agent-float.is-dragging .agent-sidebar__head {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.agent-float__resize {
+  position: absolute;
+  z-index: 2;
+  touch-action: none;
+}
+
+.agent-float__resize--east { top: 0; right: 0; bottom: 0; width: 6px; cursor: ew-resize; }
+.agent-float__resize--south { left: 0; right: 0; bottom: 0; height: 6px; cursor: ns-resize; }
+.agent-float__resize--southeast { right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize; outline: none; }
+
+.agent-float__resize--east:hover,
+.agent-float__resize--south:hover,
+.agent-float__resize--southeast:hover,
+.agent-float__resize--east:focus-visible,
+.agent-float__resize--south:focus-visible,
+.agent-float__resize--southeast:focus-visible {
+  background: var(--accent);
+  opacity: .35;
 }
 
 /* When the agent sidebar is the rightmost column it reserves the navigation
@@ -1147,6 +1194,7 @@
   width: min(420px, 100vw);
   padding-right: 0;
   border-left: 1px solid var(--line);
+  border-radius: 0;
   box-shadow: 0 0 28px rgba(0, 0, 0, .45);
 }
 

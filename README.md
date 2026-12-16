@@ -30,8 +30,20 @@ export interface UiPluginModule {
 
 The sidebar contribution carries `{ id, labelKey, icon, order, component }`;
 the host passes a `host` prop (`invoke`, `t`, `Icon`, `sql`, `config.read/write`,
-`closeSidebar`) to the component. A malformed module or contribution is refused
-with `plugin.contract_invalid` / `plugin.abi_mismatch: <n>`.
+`closeSidebar`) to the component. `activate(host)` also receives optional
+`invoke` and `sql` services, so the plugin can serve MCP requests before the
+sidebar is opened. A malformed module or contribution is refused with
+`plugin.contract_invalid` / `plugin.abi_mismatch: <n>`.
+
+## MCP (external agents)
+
+The same seven tools (`select_domain`, `get_camera`, `set_camera`,
+`standard_view`, `capture_view`, `sql_query`, `run_js_script`) are exposed over
+MCP Streamable HTTP by the host's loopback listener. The plugin long-polls
+`cad_mcp_poll`, handles JSON-RPC (`initialize`, `tools/list`, `tools/call`,
+`ping`) in `src/mcp-server.ts`, and answers with `cad_mcp_respond`. It only
+starts when `cad_mcp_status` reports `supported: true`; the endpoint URL and
+bearer token are written by the host to `<config-dir>/mcp.json` (`0600`).
 
 ## Build
 

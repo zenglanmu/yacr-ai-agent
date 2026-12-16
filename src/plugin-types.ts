@@ -5,6 +5,7 @@
 
 import type { ComponentType } from 'react';
 import type { AgentPluginHost } from './host.tsx';
+import type { AgentInvoke, AgentSqlRunner } from './types.ts';
 
 export const AI_AGENT_PLUGIN_ABI = 1;
 export const AI_AGENT_PLUGIN_ID = 'ai-agent';
@@ -21,6 +22,10 @@ export interface AgentSidebarContribution {
 
 export interface AgentPluginActivationHost {
   registerSidebar(contribution: AgentSidebarContribution): void;
+  /** Routed host invoke, supplied at activation so MCP works without the sidebar. */
+  readonly invoke?: AgentInvoke;
+  /** Shared SQL lane (same submit/poll lane as the SQL console and sidebar). */
+  readonly sql?: AgentSqlRunner;
 }
 
 export interface AgentPluginModule {
@@ -29,6 +34,7 @@ export interface AgentPluginModule {
   readonly name: string;
   readonly version: string;
   activate(host: AgentPluginActivationHost): void;
+  deactivate?(): void;
 }
 
 declare global {

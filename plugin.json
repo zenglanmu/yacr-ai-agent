@@ -1,0 +1,9 @@
+{
+  "id": "ai-agent",
+  "name": "AI Agent",
+  "version": "0.1.0",
+  "abi": 1,
+  "kind": "ui",
+  "entry": "ai-agent.js",
+  "style": "ai-agent.css"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "ai-agent-ts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI agent UI plugin for yacr — TypeScript/React, ABI v1",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zenglanmu/ai-agent-ts.git"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "@earendil-works/pi-ai": "1.10.0",
+    "react": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "rolldown": "^1.2.13",
+    "typescript": "^7.0.2"
+  }
+}

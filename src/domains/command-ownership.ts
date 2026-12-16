@@ -1,0 +1,99 @@
+// Domain ownership of host commands, mirrored for the plugin bundle.
+//
+// The host's `apps/desktop-ui/src/commands/command-domains.ts` is the live
+// admission table; the plugin is a separately built ES module and cannot import
+// host source. This mirror is pinned by `agent-plugin.test.ts` in the desktop UI
+// suite, so a change on either side fails the contract test instead of silently
+// exposing a cross-domain command to the model.
+
+export type AgentOwnedDomain = 'bim' | 'concept' | 'mechanical';
+
+const set = (names: readonly string[]): ReadonlySet<string> => new Set(names);
+
+const BIM_COMMANDS = set([
+  'WALL', 'DOOR', 'WINDOW', 'FLOOR', 'ROOF', 'ROOM',
+  'LEVEL', 'LEVELEDIT', 'GRIDLINE', 'ELEVATION',
+  'BEAM', 'BRACE', 'COLUMN', 'DATUMPLANE',
+  'VIEWRANGE', 'WALK',
+]);
+
+const CONCEPT_COMMANDS = set([
+  'FOLLOWME', 'OUTERSHELL', 'TRIMSOLID', 'SPLITSOLID',
+  'PAINT', 'SOFTENEDGES', 'SHADOWS', 'FOG', 'SCENE', 'TEXT3D',
+  'FLIP', 'GUIDE', 'WALK', 'LOOKAROUND', 'MATCHPHOTO', 'OVERLAYS',
+  'MAKE2D', 'PIE', 'PROTRACTOR', 'ARC2POINT',
+  'CAMERA TWO-POINT', 'CAMERA WALK', 'DIST GUIDE', 'PROTRACTOR GUIDE',
+]);
+
+const MECHANICAL_COMMANDS = set([
+  'INSERTCOMPONENT', 'REPLACECOMPONENT', 'MATE', 'DELMATE', 'EXPLODEASSEMBLY',
+  'DATUMPLANE', 'DATUMAXIS',
+  'EXTRUDECUT', 'SHELLBOX', 'DRAFTCHECK', 'INTERFERENCECHECK', 'SECTIONPROPS',
+  'SLOT',
+  'MAKEDRAWING', 'NEWSHEET',
+  'DRAWTITLE', 'DRAWDIM', 'DRAWMODELITEMS', 'DRAWSMARTDIM', 'DRAWBOM',
+  'DRAWVIEW', 'SECTIONVIEW', 'DETAILVIEW', 'DRAWNOTE',
+  'BALLOON', 'DATUMFEATURE', 'GEOMTOL', 'SURFACEFINISH', 'HOLECALLOUT',
+  'BOMSET', 'BOMDELETE', 'BOMTEMPLATE', 'BOMCOLUMN', 'BOMROLLUP', 'BOMDERIVED',
+  'BOMTEMPLATESAVE', 'BOMTEMPLATEAPPLY', 'BOMTEMPLATEDELETE',
+  'FEATUREEDIT', 'FEATURESUPPRESS', 'FEATUREUNSUPPRESS',
+  'FEATUREDELETE', 'FEATUREREORDER',
+  'WELDCUTLIST', 'SHEETLIST', 'MATLIST', 'BOMEXPORT',
+  'ROLLBACK', 'ROLLFORWARD',
+  'STRUCTURALMEMBER', 'ENDCAP', 'GUSSET', 'WELDBEAD', 'WELDPROFILE',
+  'ENDTRIM', 'WELDSYMBOL',
+]);
+
+/** The three domain-owned sets, exported for the cross-package drift test. */
+export const AGENT_DOMAIN_COMMANDS: Readonly<Record<AgentOwnedDomain, ReadonlySet<string>>> =
+  Object.freeze({
+    bim: BIM_COMMANDS,
+    concept: CONCEPT_COMMANDS,
+    mechanical: MECHANICAL_COMMANDS,
+  });
+
+const OWNED_DOMAINS: readonly AgentOwnedDomain[] = Object.freeze([
+  'bim', 'concept', 'mechanical',
+]);
+
+function normalize(value: string): string {
+  return value.trim().replace(/\s+/g, ' ').toUpperCase();
+}
+
+export type CommandAliasMap = ReadonlyMap<string, string>;
+
+function canonicalKeys(
+  id: unknown,
+  aliases?: CommandAliasMap,
+): { readonly exact: string; readonly base: string } | null {
+  if (typeof id !== 'string') return null;
+  const normalized = normalize(id);
+  if (normalized === '') return null;
+  const target = normalize(aliases?.get(normalized) ?? normalized);
+  const parts = target.split(' ');
+  return { exact: target, base: parts[0] };
+}
+
+export function commandOwnerDomains(
+  id: unknown,
+  aliases?: CommandAliasMap,
+): readonly AgentOwnedDomain[] {
+  const keys = canonicalKeys(id, aliases);
+  if (keys === null) return [];
+  const owners: AgentOwnedDomain[] = [];
+  for (const domain of OWNED_DOMAINS) {
+    const commands = AGENT_DOMAIN_COMMANDS[domain];
+    if (commands.has(keys.exact) || commands.has(keys.base)) owners.push(domain);
+  }
+  return owners;
+}
+
+export function commandAllowedInDomain(
+  id: unknown,
+  domain: string | null | undefined,
+  aliases?: CommandAliasMap,
+): boolean {
+  if (!domain) return true;
+  const owners = commandOwnerDomains(id, aliases);
+  return owners.length === 0 || owners.includes(domain as AgentOwnedDomain);
+}

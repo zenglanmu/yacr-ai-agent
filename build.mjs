@@ -14,7 +14,7 @@
 import { existsSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const localModules = path.join(here, 'node_modules');
@@ -31,7 +31,7 @@ const rolldownEntry = [
 if (rolldownEntry === undefined) {
   throw new Error('ai-agent plugin build requires rolldown in node_modules');
 }
-const { rolldown } = await import(rolldownEntry);
+const { rolldown } = await import(pathToFileURL(rolldownEntry).href);
 
 const bundle = await rolldown({
   cwd: here,

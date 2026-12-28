@@ -52,6 +52,10 @@ const MECHANICAL_COMMANDS = set([
   'ROLLBACK', 'ROLLFORWARD',
   'STRUCTURALMEMBER', 'ENDCAP', 'GUSSET', 'WELDBEAD', 'WELDPROFILE',
   'ENDTRIM', 'WELDSYMBOL',
+  // Drawing-BOM row edits and feature family commands owned by mechanical.
+  'BOMINSERT', 'BOMCOPY', 'BOMMOVEUP', 'BOMMOVEDOWN', 'BOMSORT', 'BOMCLEAR', 'BOMRENUMBER',
+  'THICKEN',
+  'MATLISTEXPORT', 'SHEETLISTEXPORT', 'REVISIONTABLEEXPORT',
 ]);
 
 /** The three domain-owned sets, exported for the cross-package drift test. */

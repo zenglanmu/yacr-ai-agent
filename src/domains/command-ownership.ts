@@ -28,6 +28,8 @@ const BIM_COMMANDS = set([
   // Round-3 BIM elements: steel plate, bolts, weld bead and the read-only
   // system browser/check reports.
   'PLATE', 'BOLTS', 'WELDS', 'CHECKSYSTEMS', 'SYSTEMBROWSER', 'MATERIALTAKEOFF',
+  // Round-5 BIM elements: precast concrete and the site surface split.
+  'PRECASTELEMENT', 'PRECASTREBAR', 'PRECASTCONNECTION', 'PRECASTSEGMENT', 'SITESPLIT',
   'VIEWRANGE', 'WALK', 'BIMEXPORT', 'OPENING', 'BIMTABLE',
 ]);
 

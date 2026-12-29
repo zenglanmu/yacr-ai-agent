@@ -34,6 +34,9 @@ const BIM_COMMANDS = set([
   'COVER', 'WALLBYFACE', 'ROOFBYFACE', 'WORKPLANESET', 'WORKPLANESHOW',
   // Round-7 BIM elements: phasing, curtain-by-face, steel modifiers, family load.
   'PHASING', 'CURTAINBYFACE', 'SHORTEN', 'MITER', 'LOADFAMILY', 'LOADFAMILYTYPE',
+  // Round-8 BIM elements: steel connections/modifiers, copy-monitor and color scheme.
+  'COLORSCHEME', 'CONNECTION', 'MODIFYCONNECTION', 'STRUCTURALCONNECTION', 'STEELAUTOMATION',
+  'CORNERCUT', 'COPE', 'COPYMONITOR', 'COORDINATIONREVIEW',
   'VIEWRANGE', 'WALK', 'BIMEXPORT', 'OPENING', 'BIMTABLE',
 ]);
 

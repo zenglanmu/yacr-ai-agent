@@ -39,6 +39,8 @@ const BIM_COMMANDS = set([
   'CORNERCUT', 'COPE', 'COPYMONITOR', 'COORDINATIONREVIEW',
   // Round-9 BIM elements: link models and worksharing.
   'LINKIFC', 'LINKIFCMODEL', 'LINKREVIT', 'LINKREVITMODEL', 'WORKSETS', 'SYNC', 'RELOADLATEST',
+  // Round-10 BIM elements: profile/free openings and family type editing.
+  'OPENINGPROFILE', 'OPENINGFREE', 'FAMILYTYPEEDIT',
   'VIEWRANGE', 'WALK', 'BIMEXPORT', 'OPENING', 'BIMTABLE',
 ]);
 

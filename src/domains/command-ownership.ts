@@ -32,6 +32,8 @@ const BIM_COMMANDS = set([
   'PRECASTELEMENT', 'PRECASTREBAR', 'PRECASTCONNECTION', 'PRECASTSEGMENT', 'SITESPLIT',
   // Round-6 BIM elements: cover settings, face-based elements and work plane.
   'COVER', 'WALLBYFACE', 'ROOFBYFACE', 'WORKPLANESET', 'WORKPLANESHOW',
+  // Round-7 BIM elements: phasing, curtain-by-face, steel modifiers, family load.
+  'PHASING', 'CURTAINBYFACE', 'SHORTEN', 'MITER', 'LOADFAMILY', 'LOADFAMILYTYPE',
   'VIEWRANGE', 'WALK', 'BIMEXPORT', 'OPENING', 'BIMTABLE',
 ]);
 

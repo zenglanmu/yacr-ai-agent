@@ -30,6 +30,8 @@ const BIM_COMMANDS = set([
   'PLATE', 'BOLTS', 'WELDS', 'CHECKSYSTEMS', 'SYSTEMBROWSER', 'MATERIALTAKEOFF',
   // Round-5 BIM elements: precast concrete and the site surface split.
   'PRECASTELEMENT', 'PRECASTREBAR', 'PRECASTCONNECTION', 'PRECASTSEGMENT', 'SITESPLIT',
+  // Round-6 BIM elements: cover settings, face-based elements and work plane.
+  'COVER', 'WALLBYFACE', 'ROOFBYFACE', 'WORKPLANESET', 'WORKPLANESHOW',
   'VIEWRANGE', 'WALK', 'BIMEXPORT', 'OPENING', 'BIMTABLE',
 ]);
 

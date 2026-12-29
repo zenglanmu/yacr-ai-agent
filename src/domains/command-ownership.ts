@@ -25,6 +25,9 @@ const BIM_COMMANDS = set([
   // zones, in-place mass, material tag and color-fill legend.
   'CALLOUT', 'DUPLICATEVIEW', 'TOPOSURFACE', 'BUILDINGPAD', 'BIMZONE',
   'HVACZONE', 'MASSINSITU', 'MATERIALTAG', 'COLORFILLLEGEND',
+  // Round-3 BIM elements: steel plate, bolts, weld bead and the read-only
+  // system browser/check reports.
+  'PLATE', 'BOLTS', 'WELDS', 'CHECKSYSTEMS', 'SYSTEMBROWSER', 'MATERIALTAKEOFF',
   'VIEWRANGE', 'WALK', 'BIMEXPORT', 'OPENING', 'BIMTABLE',
 ]);
 

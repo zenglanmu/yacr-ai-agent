@@ -37,6 +37,8 @@ const BIM_COMMANDS = set([
   // Round-8 BIM elements: steel connections/modifiers, copy-monitor and color scheme.
   'COLORSCHEME', 'CONNECTION', 'MODIFYCONNECTION', 'STRUCTURALCONNECTION', 'STEELAUTOMATION',
   'CORNERCUT', 'COPE', 'COPYMONITOR', 'COORDINATIONREVIEW',
+  // Round-9 BIM elements: link models and worksharing.
+  'LINKIFC', 'LINKIFCMODEL', 'LINKREVIT', 'LINKREVITMODEL', 'WORKSETS', 'SYNC', 'RELOADLATEST',
   'VIEWRANGE', 'WALK', 'BIMEXPORT', 'OPENING', 'BIMTABLE',
 ]);
 

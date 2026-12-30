@@ -41,6 +41,8 @@ const BIM_COMMANDS = set([
   'LINKIFC', 'LINKIFCMODEL', 'LINKREVIT', 'LINKREVITMODEL', 'WORKSETS', 'SYNC', 'RELOADLATEST',
   // Round-10 BIM elements: profile/free openings and family type editing.
   'OPENINGPROFILE', 'OPENINGFREE', 'FAMILYTYPEEDIT',
+  // Round-11 BIM elements: slab profile openings, independent schedule and legend objects.
+  'OPENINGPROFILESLAB', 'SCHEDULE', 'LEGEND',
   'VIEWRANGE', 'WALK', 'BIMEXPORT', 'OPENING', 'BIMTABLE',
 ]);
 

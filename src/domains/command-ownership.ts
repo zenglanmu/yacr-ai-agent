@@ -43,6 +43,8 @@ const BIM_COMMANDS = set([
   'OPENINGPROFILE', 'OPENINGFREE', 'FAMILYTYPEEDIT',
   // Round-11 BIM elements: slab profile openings, independent schedule and legend objects.
   'OPENINGPROFILESLAB', 'SCHEDULE', 'LEGEND',
+  // Round-12 BIM element: family geometry load.
+  'LOADFAMILYGEOM',
   'VIEWRANGE', 'WALK', 'BIMEXPORT', 'OPENING', 'BIMTABLE',
 ]);
 

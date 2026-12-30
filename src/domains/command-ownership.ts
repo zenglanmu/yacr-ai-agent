@@ -51,6 +51,8 @@ const BIM_COMMANDS = set([
   'ASSEMBLYDELETE', 'ASSEMBLYLIST',
   // Round-28 BIM command: assembly rename.
   'ASSEMBLYRENAME',
+  // Round-31 BIM command: vertical mullion creation.
+  'MULLION',
   // Round-11 BIM elements: slab profile openings, independent schedule and legend objects.
   'OPENINGPROFILESLAB', 'SCHEDULE', 'LEGEND',
   // Round-12 BIM element: family geometry load.

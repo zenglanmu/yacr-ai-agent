@@ -55,6 +55,8 @@ const BIM_COMMANDS = set([
   'GLOBALPARAM', 'SECTIONBOX', 'SCOPECROP', 'ROOMTAG',
   // Round-17 BIM elements: keynote with leader and spot elevation.
   'KEYNOTELEADER', 'SPOTELEVATION',
+  // Round-18 BIM elements: keynote library, set type and spot coordinate.
+  'KEYNOTEKEY', 'SETTYPE', 'SPOTCOORDINATE',
   'VIEWRANGE', 'WALK', 'BIMEXPORT', 'OPENING', 'BIMTABLE',
 ]);
 

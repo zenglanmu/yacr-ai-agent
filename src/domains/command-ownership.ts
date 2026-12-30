@@ -53,6 +53,8 @@ const BIM_COMMANDS = set([
   'VIEWFILTER', 'ROOMSEPARATOR', 'AREABOUNDARY', 'PROPERTYLINE', 'KEYNOTE',
   // Round-16 BIM elements: global parameters, section box, scope crop and room tag.
   'GLOBALPARAM', 'SECTIONBOX', 'SCOPECROP', 'ROOMTAG',
+  // Round-17 BIM elements: keynote with leader and spot elevation.
+  'KEYNOTELEADER', 'SPOTELEVATION',
   'VIEWRANGE', 'WALK', 'BIMEXPORT', 'OPENING', 'BIMTABLE',
 ]);
 

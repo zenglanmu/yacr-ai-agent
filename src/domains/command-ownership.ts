@@ -49,6 +49,8 @@ const BIM_COMMANDS = set([
   'ASSEMBLY',
   // Round-27 BIM commands: assembly delete and list.
   'ASSEMBLYDELETE', 'ASSEMBLYLIST',
+  // Round-28 BIM command: assembly rename.
+  'ASSEMBLYRENAME',
   // Round-11 BIM elements: slab profile openings, independent schedule and legend objects.
   'OPENINGPROFILESLAB', 'SCHEDULE', 'LEGEND',
   // Round-12 BIM element: family geometry load.

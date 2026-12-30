@@ -45,6 +45,8 @@ const BIM_COMMANDS = set([
   'FAMILYTYPE',
   // Round-25 BIM command: project information.
   'PROJECTINFO',
+  // Round-26 BIM command: assembly creation.
+  'ASSEMBLY',
   // Round-11 BIM elements: slab profile openings, independent schedule and legend objects.
   'OPENINGPROFILESLAB', 'SCHEDULE', 'LEGEND',
   // Round-12 BIM element: family geometry load.

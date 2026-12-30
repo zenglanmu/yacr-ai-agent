@@ -47,6 +47,8 @@ const BIM_COMMANDS = set([
   'LOADFAMILYGEOM',
   // Round-13 BIM element: view templates.
   'VIEWTEMPLATE',
+  // Round-14 BIM elements: design options, datum points and scope box.
+  'DESIGNOPTIONS', 'PROJECTBASEPOINT', 'SURVEYPOINT', 'SCOPEBOX',
   'VIEWRANGE', 'WALK', 'BIMEXPORT', 'OPENING', 'BIMTABLE',
 ]);
 

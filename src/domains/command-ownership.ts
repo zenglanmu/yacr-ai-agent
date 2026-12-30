@@ -45,6 +45,8 @@ const BIM_COMMANDS = set([
   'OPENINGPROFILESLAB', 'SCHEDULE', 'LEGEND',
   // Round-12 BIM element: family geometry load.
   'LOADFAMILYGEOM',
+  // Round-13 BIM element: view templates.
+  'VIEWTEMPLATE',
   'VIEWRANGE', 'WALK', 'BIMEXPORT', 'OPENING', 'BIMTABLE',
 ]);
 

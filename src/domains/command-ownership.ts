@@ -59,6 +59,8 @@ const BIM_COMMANDS = set([
   'KEYNOTEKEY', 'SETTYPE', 'SPOTCOORDINATE',
   // Round-20 BIM elements: area tag and space tag.
   'AREATAG', 'SPACETAG',
+  // Round-21 BIM element: schedule refresh.
+  'SCHEDULEREFRESH',
   'VIEWRANGE', 'WALK', 'BIMEXPORT', 'OPENING', 'BIMTABLE',
 ]);
 

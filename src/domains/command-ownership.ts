@@ -53,6 +53,8 @@ const BIM_COMMANDS = set([
   'ASSEMBLYRENAME',
   // Round-31 BIM command: vertical mullion creation.
   'MULLION',
+  // Round-36 BIM command: horizontal mullion.
+  'MULLIONH',
   // Round-11 BIM elements: slab profile openings, independent schedule and legend objects.
   'OPENINGPROFILESLAB', 'SCHEDULE', 'LEGEND',
   // Round-12 BIM element: family geometry load.

@@ -57,6 +57,8 @@ const BIM_COMMANDS = set([
   'KEYNOTELEADER', 'SPOTELEVATION',
   // Round-18 BIM elements: keynote library, set type and spot coordinate.
   'KEYNOTEKEY', 'SETTYPE', 'SPOTCOORDINATE',
+  // Round-20 BIM elements: area tag and space tag.
+  'AREATAG', 'SPACETAG',
   'VIEWRANGE', 'WALK', 'BIMEXPORT', 'OPENING', 'BIMTABLE',
 ]);
 

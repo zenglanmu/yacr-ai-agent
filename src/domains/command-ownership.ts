@@ -55,6 +55,8 @@ const BIM_COMMANDS = set([
   'MULLION',
   // Round-36 BIM command: horizontal mullion.
   'MULLIONH',
+  // Round-45 BIM command: curtain grid mullions.
+  'CURTAINGRID',
   // Round-11 BIM elements: slab profile openings, independent schedule and legend objects.
   'OPENINGPROFILESLAB', 'SCHEDULE', 'LEGEND',
   // Round-12 BIM element: family geometry load.
